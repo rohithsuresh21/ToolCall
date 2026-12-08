@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.min.js';
 const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function graph(){
-  const c=$('#graph');let r;try{r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true})}catch{return}
+  const c=$('#graph');let r;try{r=new THREE.WebGLRenderer({canvas:c,antialias:devicePixelRatio<1.5,alpha:true})}catch{return}
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,100),g=new THREE.Group();cam.position.z=17;scene.add(g);
   const N=140,pts=Array.from({length:N},(_,i)=>{const y=1-2*(i+.5)/N,a=i*2.39996,q=Math.sqrt(1-y*y);return new THREE.Vector3(Math.cos(a)*q,y,Math.sin(a)*q).multiplyScalar(5+(i%5)*.45)});
   const dot=new THREE.SphereGeometry(.07,10,10),white=new THREE.MeshBasicMaterial({color:0xbfc9ff});
@@ -14,7 +14,7 @@ const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:
   const curves=hops.slice(1).map((b,i)=>new THREE.QuadraticBezierCurve3(hops[i],hops[i].clone().add(b).multiplyScalar(.8),b));
   const tubes=curves.map(cu=>{const t=new THREE.Mesh(new THREE.TubeGeometry(cu,60,.05,6),orange);g.add(t);return t});
   const probe=new THREE.Mesh(new THREE.SphereGeometry(.16,16,16),new THREE.MeshBasicMaterial({color:0xffffff}));g.add(probe);
-  const size=()=>{r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(c.clientWidth,c.clientHeight,false);cam.aspect=c.clientWidth/c.clientHeight;cam.updateProjectionMatrix();g.position.set(cam.aspect>1?4.5:0,cam.aspect>1?.5:3,0)};
+  const size=()=>{r.setPixelRatio(Math.min(devicePixelRatio,1.25));r.setSize(c.clientWidth,c.clientHeight,false);cam.aspect=c.clientWidth/c.clientHeight;cam.updateProjectionMatrix();g.position.set(cam.aspect>1?4.5:0,cam.aspect>1?.5:3,0)};
   addEventListener('resize',size);size();
   let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
   r.setAnimationLoop(ms=>{if(scrollY>innerHeight)return;const t=still?3.99:(ms/900)%5,h=Math.min(3,Math.floor(t)),f=Math.min(1,t-h);
