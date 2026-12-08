@@ -68,7 +68,7 @@ python -m atr.cli eval --dev --n-per-type 6 --backend oracle   # no GPU; should 
 
 <div align="center">
 
-Built by **[Rohith M S](https://github.com/rohithsuresh21)** · IIT Indore
+Built by **Team Cynaptics_02**: [Rohith M S](https://github.com/rohithsuresh21) and [Santosh C](https://github.com/SantoshChez03) · IIT Indore
 
 <img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:ff8a3d,100:1b2a8f&height=100&section=footer"/>
 
