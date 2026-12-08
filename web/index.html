@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATR: teaching a small model to search one hop at a time</title><link rel="stylesheet" href="style.css"></head><body>
+<header><canvas id="graph" aria-hidden="true"></canvas>
+<div class="title"><h1>Teaching a 1.7B model to search before it answers</h1>
+<p>Supervised fine-tuning of Qwen3-1.7B with LoRA on 390 examples, for questions that need several dependent searches.</p></div></header>
+<main>
+<section><h2>What the fine-tuned model scored</h2>
+<p class="lead">100 held-out synthetic tasks, scored by running the tool calls and checking the answer.</p>
+<div class="score"><strong data-n="69">0</strong><span>% task success overall</span></div>
+<ul id="fam">
+<li data-v="100"><span>Unanswerable (says so)</span><i></i><b>100%</b><small>20 tasks</small></li>
+<li data-v="96.7"><span>No search needed</span><i></i><b>96.7%</b><small>30 tasks</small></li>
+<li data-v="93.3"><span>2-hop</span><i></i><b>93.3%</b><small>15 tasks</small></li>
+<li data-v="29.4" class="low"><span>4-hop</span><i></i><b>29.4%</b><small>17 tasks</small></li>
+<li data-v="5.6" class="low"><span>3-hop</span><i></i><b>5.6%</b><small>18 tasks</small></li></ul>
+<p>Format, tool choice and the decision to search at all were each 100%. The weak spot is chaining three or more searches.</p>
+<p class="note">Scope: these tasks follow the training distribution. On the organisers' 54 public examples, used only as a probe, this checkpoint scored 0%.</p></section>
+<section><h2>Where a 3-hop question went wrong</h2>
+<p class="lead">“What is the year of foundation of the city where the company that employs the person who created Cinder and Ash is headquartered?”</p>
+<div class="switch" role="group" aria-label="Choose a run"><button id="bad" aria-pressed="true">What the model did</button><button id="good" aria-pressed="false">The correct chain</button></div>
+<ol id="trace" aria-live="polite"></ol></section>
+<section><h2>Small slips compound</h2><p class="lead">A perfect scripted agent, degraded one habit at a time.</p>
+<table><tr><th>Degradation per step</th><th>Task success</th></tr><tr><td>None</td><td>100%</td></tr><tr><td>Argument errors, 10%</td><td>84.5%</td></tr><tr><td>Wrong tool, 10%</td><td>77.3%</td></tr><tr><td>Gives up early, 20%</td><td>65.5%</td></tr></table></section>
+<section><h2>How the training data was kept honest</h2>
+<ul class="plain"><li>Questions a single search could answer were removed (24 of 150 chains checked, 16%).</li><li>Evaluation uses question shapes that training never sees.</li><li>Passages were rewritten into natural prose, with every fact checked afterwards.</li><li>Loss counts only the model's own turns, so it never learns to invent tool results.</li></ul>
+<p><a href="report.pdf">Read the evaluation report</a> or <a href="https://github.com/rohithsuresh21/ToolCall">see the code</a>.</p></section>
+</main><footer>Rohith M S, IIT Indore. Team Cynaptics_02.</footer>
+<script type="module" src="app.js"></script></body></html>
